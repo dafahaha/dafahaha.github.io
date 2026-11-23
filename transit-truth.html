@@ -100,7 +100,7 @@ footer{
     <div class="row">
       <span class="chip">MIT license</span>
       <span class="chip">v0.5.9</span>
-      <span class="chip">400 passed / 7 skipped</span>
+      <span class="chip">401 passed / 7 skipped</span>
       <span class="chip">Python CLI + local web UI</span>
     </div>
     <p class="tagline">You pay for <code>gpt-4o-mini</code> at a relay. Are you actually getting it? TransitTruth probes
@@ -131,11 +131,13 @@ footer{
     <ul>
       <li><strong>Probabilistic, not cryptographic.</strong> The verdict is auxiliary consistency evidence;
       it cannot establish official-provider identity, and a relayed upstream can still look consistent.</li>
-      <li><strong>Local fingerprint coverage is limited.</strong> The bundle ships one open Qwen2.5 tokenizer
-      fingerprint; the gpt-4o / gpt-4o-mini baselines were collected through a single third-party relay,
-      not official endpoints.</li>
-      <li><strong>Temperature=0 replay is point-mass.</strong> A deterministic upstream can match on
-      repeated prompts; behavioral probes need more samples to separate a real match from a replay.</li>
+      <li><strong>Local fingerprint coverage is limited.</strong> The bundle ships two open tokenizer
+      fingerprints (Qwen2.5-0.5B and GLM-4-9B-Chat); a DeepSeek-R1-Distill-Qwen entry derives the Qwen
+      tokenizer and cannot be distinguished from it. The gpt-4o / gpt-4o-mini baselines were collected
+      through a single third-party relay, not official endpoints.</li>
+      <li><strong>Temperature=0 replay risk.</strong> Lowered randomness makes each probe's modal
+      strings easy to hard-code; a deterministic upstream can match on repeated prompts, and
+      behavioral probes need more samples to separate a real match from a replay.</li>
       <li><strong>Not published to PyPI yet.</strong> Install from source; the legacy billing/monitoring
       web platform is a separate self-hosted app and is not part of this bundle.</li>
     </ul>
