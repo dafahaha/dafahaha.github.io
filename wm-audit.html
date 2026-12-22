@@ -9,18 +9,28 @@
 <meta property="og:title" content="wm-audit — Daizhi Liao">
 <meta property="og:description" content="wm-audit: a preregistered CPU audit suite that checks whether world-model perceptual diagnostics actually predict closed-loop control utility. Both preregistered environments executed at locked scale; honest limits.">
 <meta property="og:url" content="https://dafahaha.github.io/wm-audit.html">
+<meta property="og:image" content="https://dafahaha.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="author" content="Daizhi Liao">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dafahaha.github.io/og.png">
 <link rel="canonical" href="https://dafahaha.github.io/wm-audit.html">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230071e3'/><text x='50' y='68' font-size='52' font-family='-apple-system,sans-serif' font-weight='700' fill='white' text-anchor='middle'>L</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230058b8'/><text x='50' y='68' font-size='52' font-family='-apple-system,sans-serif' font-weight='700' fill='white' text-anchor='middle'>L</text></svg>">
 <style>
 :root{
   --ink:#1d1d1f; --sub:#6e6e73; --bg:#fbfbfd; --card:#ffffff;
-  --code-bg:#f5f5f7; --line:#e3e3e6; --accent:#0071e3;
+  --code-bg:#f5f5f7; --line:#e3e3e6; --accent:#0058b8;
 }
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:20;
+  background:#0058b8; color:#fff; padding:8px 14px; border-radius:0 0 8px 0;
+}
+.skip:focus{ left:0; color:#fff; }
 *{box-sizing:border-box; margin:0; padding:0;}
 a{color:var(--accent); text-decoration:none;}
 a:hover{text-decoration:underline;}
+a:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:2px;}
 html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
 body{
   background:var(--bg); color:var(--ink);
@@ -76,15 +86,24 @@ footer{
   margin-top:72px; padding-top:24px; border-top:1px solid var(--line);
   font-size:14px; color:var(--sub);
 }
+.note{font-size:13px; color:var(--sub); margin:8px 0 12px;}
 @media (max-width:600px){
   h1{font-size:30px;}
   .wrap{padding:36px 20px 72px;}
   body{font-size:16px;}
+  .nav .links{gap:14px; font-size:13px;}
+  .table-wrap{overflow:visible;}
+  table{font-size:13px;}
+  table thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+  table tr{display:block; border:1px solid var(--line); border-radius:10px; margin-bottom:12px; padding:10px 12px; background:var(--card);}
+  table td{display:block; padding:6px 0; border:none;}
+  table td::before{content:attr(data-label); display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--sub); margin-bottom:2px;}
 }
 </style>
 </head>
 <body>
-<nav class="nav">
+<a class="skip" href="#top">Skip to content</a>
+<nav class="nav" aria-label="Primary">
   <div class="inner">
     <a class="brand" href="/">Daizhi Liao</a>
     <div class="links">
@@ -97,7 +116,7 @@ footer{
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap" id="top">
   <header class="hero">
     <h1>wm-audit</h1>
     <p class="subtitle">A preregistered CPU audit suite that asks which world-model diagnostics actually predict closed-loop control.</p>
@@ -118,24 +137,27 @@ footer{
   preregistered split between "looks right" and "controls well", a model can be selected on the wrong axis.</p>
 
   <h2>Locked-scale results (pixel_nav, 5 seeds &times; 3 capacities, 200k train steps, n=15)</h2>
+  <p class="note">The sample size n=15 is the float32 set: 5 seeds across 3 model capacities. Each float32
+  model is also exported to INT8, giving 15 matched float32/INT8 pairs for the quantization comparison (H3);
+  the pair count is therefore 15, not 30 independent models.</p>
   <div class="table-wrap">
   <table>
-    <thead><tr><th>Hypothesis</th><th>Observed</th><th>Verdict</th></tr></thead>
+    <thead><tr><th scope="col">Hypothesis</th><th scope="col">Observed</th><th scope="col">Verdict</th></tr></thead>
     <tbody>
       <tr>
-        <td>H1: pixel composite weakly tracks return (|ρ| &lt; 0.4)</td>
-        <td>ρ = 0.021, |ρ| = 0.02</td>
-        <td>Threshold met &mdash; weak/tentative; not significant (95% CI [&minus;0.540, 0.622], Holm p=1.000)</td>
+        <td data-label="Hypothesis">H1: pixel composite weakly tracks return (|ρ| &lt; 0.4)</td>
+        <td data-label="Observed">ρ = 0.021, |ρ| = 0.02</td>
+        <td data-label="Verdict">Threshold met &mdash; weak/tentative; not significant (95% CI [&minus;0.540, 0.622], Holm p=1.000)</td>
       </tr>
       <tr>
-        <td>H2: control composite predicts return (ρ &gt; 0.6)</td>
-        <td>ρ = &minus;0.102</td>
-        <td><strong>Contradicted</strong> &mdash; far below threshold, opposite sign</td>
+        <td data-label="Hypothesis">H2: control composite predicts return (ρ &gt; 0.6)</td>
+        <td data-label="Observed">ρ = &minus;0.102</td>
+        <td data-label="Verdict"><strong>Contradicted</strong> &mdash; far below threshold, opposite sign</td>
       </tr>
       <tr>
-        <td>H3: INT8 degrades calibration faster than pixel fidelity (n_pairs=15)</td>
-        <td>pixel 0.780 vs control 0.422</td>
-        <td><strong>Reversed</strong> &mdash; pixel composite degrades more</td>
+        <td data-label="Hypothesis">H3: INT8 degrades calibration faster than pixel fidelity (n_pairs=15)</td>
+        <td data-label="Observed">pixel 0.780 vs control 0.422</td>
+        <td data-label="Verdict"><strong>Reversed</strong> &mdash; pixel composite degrades more</td>
       </tr>
     </tbody>
   </table>
@@ -169,7 +191,7 @@ footer{
       <li><strong>Not a recurrent world model.</strong> Training resets the GRU state to zeros every
       batch and never unrolls sequences, so no temporal dependency is learned — the model is a
       per-transition stand-in, not evidence about genuinely recurrent dynamics.</li>
-      <li><strong>Rank-collinearity.</strong> At n=9 five of the eleven diagnostics shared one identical
+      <li><strong>Rank-collinearity.</strong> At n=9 five of the eleven diagnostics (nine base diagnostics plus two composite scores) shared one identical
       rank pattern; at n=15 the group shrank to two (<code>pixel_mse</code>, <code>pixel_nll</code>,
       ρ=0.061, p=0.830). Multi-diagnostic agreement is still not independent confirmation.</li>
       <li><strong>Env constraint, resolved.</strong> dm_control does not install on Windows (<code>labmaze</code>
@@ -189,6 +211,6 @@ footer{
   <footer>
     <a href="/">&larr; Back to home</a>
   </footer>
-</div>
+</main>
 </body>
 </html>
